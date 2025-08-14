@@ -1,0 +1,3485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KH PLORE | Premium Game Currency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary: #000;
+            --secondary: #fff;
+            --accent: #ff4655;
+            --accent-dark: #e03e4d;
+            --accent-light: #ff6b78;
+            --accent-rgba: rgba(255, 70, 85, 0.1);
+            --gray-100: #f5f5f5;
+            --gray-200: #eaeaea;
+            --gray-800: #1a1a1a;
+            --card-bg: #fff;
+            --card-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            --section-bg: #f9f9f9;
+            --text-primary: #000;
+            --text-secondary: #555;
+            --transition: all 0.3s ease;
+            --border-radius: 16px;
+        }
+
+        .dark-mode {
+            --primary: #fff;
+            --secondary: #000;
+            --accent: #ff4655;
+            --accent-dark: #e03e4d;
+            --accent-light: #ff6b78;
+            --accent-rgba: rgba(255, 70, 85, 0.1);
+            --gray-100: #1a1a1a;
+            --gray-200: #2a2a2a;
+            --gray-800: #f5f5f5;
+            --card-bg: #1e1e1e;
+            --card-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            --section-bg: #121212;
+            --text-primary: #fff;
+            --text-secondary: #aaa;
+        }
+
+        body {
+            background-color: var(--section-bg);
+            color: var(--text-primary);
+            transition: var(--transition);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .dark-mode header {
+            background: rgba(30, 30, 30, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.3rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Cart Dropdown */
+        .cart-dropdown {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            width: 350px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 1.5rem;
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .cart-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .cart-dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .cart-dropdown-header h3 {
+            font-size: 1.2rem;
+        }
+
+        .view-all {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        .cart-dropdown-items {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-item:hover {
+            background-color: var(--accent-rgba);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 1rem;
+            background: var(--section-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .cart-dropdown-footer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .dropdown-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .dropdown-total-label {
+            font-weight: 600;
+        }
+
+        .dropdown-total-value {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-checkout:hover {
+            background: var(--accent-dark);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 1.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        /* Hero Section with Parallax */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            z-index: -1;
+            transform: translate3d(0,0,0);
+            will-change: transform;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            z-index: 2;
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(255,70,85,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255,70,85,0.4);
+            background: var(--accent-dark);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255,255,255,0.3);
+            transform: rotate(25deg);
+            transition: all 0.6s;
+        }
+
+        .btn:hover::after {
+            left: 120%;
+        }
+
+        /* Popular Games Section */
+        .section {
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid var(--gray-200);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+        }
+
+        .dark-mode .search-container input {
+            border-color: #333;
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 5px 15px rgba(255,70,85,0.2);
+        }
+
+        .search-container i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .popular-games {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            transform: translateY(20px);
+            opacity: 0;
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dark-mode .game-card {
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+        }
+
+        .game-header {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dark-mode .game-header {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .game-profile {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1rem;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 0 3px rgba(255,70,85,0.2);
+        }
+
+        .game-profile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .game-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .game-info p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .game-content {
+            padding: 1.2rem;
+        }
+
+        .currency-amount {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            background: var(--gray-100);
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem;
+        }
+
+        .dark-mode .currency-amount {
+            background: #2a2a2a;
+        }
+
+        .currency-amount input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 0.6rem 0;
+            font-size: 1rem;
+            outline: none;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .currency-amount span {
+            color: var(--text-secondary);
+            margin-left: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .price-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dark-mode .price-info {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .price-item h4 {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .price-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .total-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .total-label {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .total-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .game-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-details {
+            background: transparent;
+            border: 2px solid var(--text-primary);
+            color: var(--text-primary);
+        }
+
+        .btn-details:hover {
+            background: var(--text-primary);
+            color: var(--section-bg);
+        }
+
+        .dark-mode .btn-details:hover {
+            color: var(--text-primary);
+        }
+
+        .btn-add {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+
+        .btn-add:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Game Profiles Section */
+        .profiles-section {
+            background: var(--card-bg);
+            padding: 6rem 5%;
+            border-radius: var(--border-radius);
+            margin: 0 5%;
+            box-shadow: var(--card-shadow);
+        }
+
+        .profiles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .profile-card {
+            background: var(--section-bg);
+            border-radius: var(--border-radius);
+            padding: 1.8rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            transform: scale(0.95);
+            opacity: 0;
+        }
+
+        .dark-mode .profile-card {
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .profile-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .profile-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.2rem;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 0 5px rgba(255,70,85,0.2);
+        }
+
+        .profile-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-game {
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1.2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card-bg);
+            padding: 4rem 5% 2rem;
+            margin-top: 5rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dark-mode footer {
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 3px;
+            background: var(--accent);
+            bottom: -8px;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .footer-column p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-100);
+            border-radius: 50%;
+            color: var(--text-primary);
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .dark-mode .social-link {
+            background: #2a2a2a;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .dark-mode .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Loading Animation */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--section-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        #loading.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            --duration: 3s;
+            --primary: rgb(56, 56, 56);
+            --primary-light: #5c5c5c;
+            --primary-rgba: rgba(39, 94, 254, 0);
+            width: 200px;
+            height: 320px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        @media (max-width: 480px) {
+            .loader {
+                zoom: 0.44;
+            }
+        }
+
+        .loader:before, .loader:after {
+            --r: 20.5deg;
+            content: "";
+            width: 320px;
+            height: 140px;
+            position: absolute;
+            right: 32%;
+            bottom: -11px;
+            background: var(--gray-100);
+            transform: translateZ(200px) rotate(var(--r));
+            animation: mask var(--duration) linear forwards infinite;
+        }
+
+        .loader:after {
+            --r: -20.5deg;
+            right: auto;
+            left: 32%;
+        }
+
+        .loader .ground {
+            position: absolute;
+            left: -50px;
+            bottom: -120px;
+            transform-style: preserve-3d;
+            transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+        }
+
+        .loader .ground div {
+            transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(0);
+            width: 200px;
+            height: 200px;
+            background: var(--primary);
+            background: linear-gradient(45deg, var(--primary) 0%, var(--primary) 50%, var(--primary-light) 50%, var(--primary-light) 100%);
+            transform-style: preserve-3d;
+            animation: ground var(--duration) linear forwards infinite;
+        }
+
+        .loader .ground div:before, .loader .ground div:after {
+            --rx: 90deg;
+            --ry: 0deg;
+            --x: 44px;
+            --y: 162px;
+            --z: -50px;
+            content: "";
+            width: 156px;
+            height: 300px;
+            opacity: 0;
+            background: linear-gradient(var(--primary), var(--primary-rgba));
+            position: absolute;
+            transform: rotateX(var(--rx)) rotateY(var(--ry)) translate(var(--x), var(--y)) translateZ(var(--z));
+            animation: ground-shine var(--duration) linear forwards infinite;
+        }
+
+        .loader .ground div:after {
+            --rx: 90deg;
+            --ry: 90deg;
+            --x: 0;
+            --y: 177px;
+            --z: 150px;
+        }
+
+        .loader .box {
+            --x: 0;
+            --y: 0;
+            position: absolute;
+            animation: var(--duration) linear forwards infinite;
+            transform: translate(var(--x), var(--y));
+        }
+
+        .loader .box div {
+            background-color: var(--primary);
+            width: 48px;
+            height: 48px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: var(--duration) ease forwards infinite;
+            transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+        }
+
+        .loader .box div:before, .loader .box div:after {
+            --rx: 90deg;
+            --ry: 0deg;
+            --z: 24px;
+            --y: -24px;
+            --x: 0;
+            content: "";
+            position: absolute;
+            background-color: inherit;
+            width: inherit;
+            height: inherit;
+            transform: rotateX(var(--rx)) rotateY(var(--ry)) translate(var(--x), var(--y)) translateZ(var(--z));
+            filter: brightness(var(--b, 1.2));
+        }
+
+        .loader .box div:after {
+            --rx: 0deg;
+            --ry: 90deg;
+            --x: 24px;
+            --y: 0;
+            --b: 1.4;
+        }
+
+        .loader .box.box0 {
+            --x: -220px;
+            --y: -120px;
+            left: 58px;
+            top: 108px;
+        }
+
+        .loader .box.box1 {
+            --x: -260px;
+            --y: 120px;
+            left: 25px;
+            top: 120px;
+        }
+
+        .loader .box.box2 {
+            --x: 120px;
+            --y: -190px;
+            left: 58px;
+            top: 64px;
+        }
+
+        .loader .box.box3 {
+            --x: 280px;
+            --y: -40px;
+            left: 91px;
+            top: 120px;
+        }
+
+        .loader .box.box4 {
+            --x: 60px;
+            --y: 200px;
+            left: 58px;
+            top: 132px;
+        }
+
+        .loader .box.box5 {
+            --x: -220px;
+            --y: -120px;
+            left: 25px;
+            top: 76px;
+        }
+
+        .loader .box.box6 {
+            --x: -260px;
+            --y: 120px;
+            left: 91px;
+            top: 76px;
+        }
+
+        .loader .box.box7 {
+            --x: -240px;
+            --y: 200px;
+            left: 58px;
+            top: 87px;
+        }
+
+        .loader .box0 {
+            animation-name: box-move0;
+        }
+
+        .loader .box0 div {
+            animation-name: box-scale0;
+        }
+
+        .loader .box1 {
+            animation-name: box-move1;
+        }
+
+        .loader .box1 div {
+            animation-name: box-scale1;
+        }
+
+        .loader .box2 {
+            animation-name: box-move2;
+        }
+
+        .loader .box2 div {
+            animation-name: box-scale2;
+        }
+
+        .loader .box3 {
+            animation-name: box-move3;
+        }
+
+        .loader .box3 div {
+            animation-name: box-scale3;
+        }
+
+        .loader .box4 {
+            animation-name: box-move4;
+        }
+
+        .loader .box4 div {
+            animation-name: box-scale4;
+        }
+
+        .loader .box5 {
+            animation-name: box-move5;
+        }
+
+        .loader .box5 div {
+            animation-name: box-scale5;
+        }
+
+        .loader .box6 {
+            animation-name: box-move6;
+        }
+
+        .loader .box6 div {
+            animation-name: box-scale6;
+        }
+
+        .loader .box7 {
+            animation-name: box-move7;
+        }
+
+        .loader .box7 div {
+            animation-name: box-scale7;
+        }
+
+        @keyframes box-move0 {
+            12% {
+                transform: translate(var(--x), var(--y));
+            }
+
+            25%, 52% {
+                transform: translate(0, 0);
+            }
+
+            80% {
+                transform: translate(0, -32px);
+            }
+
+            90%, 100% {
+                transform: translate(0, 188px);
+            }
+        }
+
+        @keyframes box-scale0 {
+            6% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+            }
+
+            14%, 100% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+            }
+        }
+
+        @keyframes box-move1 {
+            16% {
+                transform: translate(var(--x), var(--y));
+            }
+
+            29%, 52% {
+                transform: translate(0, 0);
+            }
+
+            80% {
+                transform: translate(0, -32px);
+            }
+
+            90%, 100% {
+                transform: translate(0, 188px);
+            }
+        }
+
+        @keyframes box-scale1 {
+            10% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+            }
+
+            18%, 100% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+            }
+        }
+
+        @keyframes box-move2 {
+            20% {
+                transform: translate(var(--x), var(--y));
+            }
+
+            33%, 52% {
+                transform: translate(0, 0);
+            }
+
+            80% {
+                transform: translate(0, -32px);
+            }
+
+            90%, 100% {
+                transform: translate(0, 188px);
+            }
+        }
+
+        @keyframes box-scale2 {
+            14% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+            }
+
+            22%, 100% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+            }
+        }
+
+        @keyframes box-move3 {
+            24% {
+                transform: translate(var(--x), var(--y));
+            }
+
+            37%, 52% {
+                transform: translate(0, 0);
+            }
+
+            80% {
+                transform: translate(0, -32px);
+            }
+
+            90%, 100% {
+                transform: translate(0, 188px);
+            }
+        }
+
+        @keyframes box-scale3 {
+            18% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+            }
+
+            26%, 100% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+            }
+        }
+
+        @keyframes box-move4 {
+            28% {
+                transform: translate(var(--x), var(--y));
+            }
+
+            41%, 52% {
+                transform: translate(0, 0);
+            }
+
+            80% {
+                transform: translate(0, -32px);
+            }
+
+            90%, 100% {
+                transform: translate(0, 188px);
+            }
+        }
+
+        @keyframes box-scale4 {
+            22% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+            }
+
+            30%, 100% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+            }
+        }
+
+        @keyframes box-move5 {
+            32% {
+                transform: translate(var(--x), var(--y));
+            }
+
+            45%, 52% {
+                transform: translate(0, 0);
+            }
+
+            80% {
+                transform: translate(0, -32px);
+            }
+
+            90%, 100% {
+                transform: translate(0, 188px);
+            }
+        }
+
+        @keyframes box-scale5 {
+            26% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+            }
+
+            34%, 100% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+            }
+        }
+
+        @keyframes box-move6 {
+            36% {
+                transform: translate(var(--x), var(--y));
+            }
+
+            49%, 52% {
+                transform: translate(0, 0);
+            }
+
+            80% {
+                transform: translate(0, -32px);
+            }
+
+            90%, 100% {
+                transform: translate(0, 188px);
+            }
+        }
+
+        @keyframes box-scale6 {
+            30% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+            }
+
+            38%, 100% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+            }
+        }
+
+        @keyframes box-move7 {
+            40% {
+                transform: translate(var(--x), var(--y));
+            }
+
+            53%, 52% {
+                transform: translate(0, 0);
+            }
+
+            80% {
+                transform: translate(0, -32px);
+            }
+
+            90%, 100% {
+                transform: translate(0, 188px);
+            }
+        }
+
+        @keyframes box-scale7 {
+            34% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+            }
+
+            42%, 100% {
+                transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+            }
+        }
+
+        @keyframes ground {
+            0%, 65% {
+                transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(0);
+            }
+
+            75%, 90% {
+                transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(1);
+            }
+
+            100% {
+                transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(0);
+            }
+        }
+
+        @keyframes ground-shine {
+            0%, 70% {
+                opacity: 0;
+            }
+
+            75%, 87% {
+                opacity: 0.2;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes mask {
+            0%, 65% {
+                opacity: 0;
+            }
+
+            66%, 100% {
+                opacity: 1;
+            }
+        }
+
+        /* Modal Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+            border: 3px solid var(--accent);
+        }
+
+        .modal-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .modal-body {
+            margin-bottom: 2rem;
+        }
+
+        .modal-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            margin-bottom: 2rem;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .feature-list li i {
+            color: var(--accent);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--section-bg);
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Purchase Form in Modal */
+        .purchase-form {
+            background: var(--section-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            border: 2px solid var(--gray-200);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode .form-input {
+            border-color: #333;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255,70,85,0.2);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 3000;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Animations */
+        .animate-in {
+            animation: fadeUp 0.6s forwards;
+        }
+
+        .animate-scale {
+            animation: scaleIn 0.6s forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        /* Large screens: 4 columns */
+        @media (min-width: 1200px) {
+            .popular-games {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        /* Medium screens: 3 columns */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            .popular-games {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Small screens: 2 columns */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .popular-games {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            nav ul {
+                gap: 1rem;
+            }
+            .cart-dropdown {
+                width: 300px;
+            }
+        }
+        
+        /* Mobile: 1 column */
+        @media (max-width: 767px) {
+            .popular-games {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .game-actions {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-actions {
+                gap: 1rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .cart-dropdown {
+                width: 280px;
+                right: -50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 4rem 5%;
+            }
+            
+            .cart-dropdown {
+                width: 260px;
+                right: -30px;
+            }
+        }
+        
+        /* Cart Page Styles */
+        .cart-page {
+            padding: 7rem 5% 3rem;
+        }
+        
+        .cart-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .cart-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+        
+        .cart-item-large {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--section-bg);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        .cart-item-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .cart-item-image-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-right: 1.5rem;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--accent);
+        }
+        
+        .cart-item-image-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-content {
+            flex: 1;
+        }
+        
+        .cart-item-name-large {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-info-large {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cart-item-detail {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.2rem;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+        }
+        
+        .cart-item-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-left: auto;
+            min-width: 100px;
+            text-align: right;
+        }
+        
+        .btn-edit {
+            position: absolute;
+            top: 15px;
+            right: 60px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-edit:hover {
+            color: var(--accent);
+        }
+
+        .btn-remove {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-remove:hover {
+            color: #ff0000;
+        }
+        
+        .cart-summary {
+            background: var(--section-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-label {
+            color: var(--text-secondary);
+        }
+        
+        .summary-value {
+            font-weight: 600;
+        }
+        
+        .grand-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--accent);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .grand-total-value {
+            color: var(--accent);
+        }
+        
+        .checkout-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        
+        .btn-continue {
+            background: transparent;
+            border: 2px solid var(--text-primary);
+            color: var(--text-primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-continue:hover {
+            background: var(--text-primary);
+            color: var(--section-bg);
+        }
+        
+        .dark-mode .btn-continue:hover {
+            color: var(--text-primary);
+        }
+        
+        .btn-purchase {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-purchase:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Creative Touches */
+        .floating-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .cart-icon-animation {
+            animation: bounce 0.5s;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-15px);}
+            60% {transform: translateY(-7px);}
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent);
+            z-index: 9999;
+            top: 0;
+            opacity: 0;
+        }
+        
+        /* Edit Modal */
+        .edit-form {
+            padding: 1.5rem;
+            background: var(--section-bg);
+            border-radius: var(--border-radius);
+            margin-top: 1.5rem;
+        }
+
+        /* Empty Cart Message Styles */
+        .empty-cart-message {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-secondary);
+        }
+
+        .empty-cart-message i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .empty-cart-message h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-cart-message p {
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-cart-message .btn {
+            margin-top: 1rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border-radius: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading">
+        <div class="loader">
+            <div class="box box0">
+                <div></div>
+            </div>
+            <div class="box box1">
+                <div></div>
+            </div>
+            <div class="box box2">
+                <div></div>
+            </div>
+            <div class="box box3">
+                <div></div>
+            </div>
+            <div class="box box4">
+                <div></div>
+            </div>
+            <div class="box box5">
+                <div></div>
+            </div>
+            <div class="box box6">
+                <div></div>
+            </div>
+            <div class="box box7">
+                <div></div>
+            </div>
+            <div class="ground">
+                <div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">Item added to cart!</div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">KH <span>PLORE</span></a>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#popular-games">Games</a></li>
+                <li><a href="#game-profiles">Currency</a></li>
+                <li><a href="#footer">Support</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+            <!-- Cart Dropdown -->
+            <div class="cart-dropdown" id="cartDropdown">
+                <div class="cart-dropdown-header">
+                    <h3>Your Cart</h3>
+                    <a href="#cart-page" class="view-all">View All</a>
+                </div>
+                <div class="cart-dropdown-items" id="cartItems">
+                    <!-- Cart items will be added here dynamically -->
+                    <div class="empty-cart">Your cart is empty</div>
+                </div>
+                <div class="cart-dropdown-footer">
+                    <div class="dropdown-total">
+                        <div class="dropdown-total-label">Total:</div>
+                        <div class="dropdown-total-value" id="dropdownTotal">$0.00</div>
+                    </div>
+                    <button class="btn-checkout" id="dropdownCheckout">
+                        <i class="fas fa-shopping-bag"></i> Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Parallax -->
+    <section class="hero" id="hero">
+        <div class="parallax-bg" id="parallaxBg"></div>
+        <div class="hero-content">
+            <h1>PREMIUM GAME CURRENCY IN SECONDS</h1>
+            <p>Get instant delivery of game currency at the best prices with secure transactions for all your favorite games</p>
+            <button class="btn" id="exploreBtn">EXPLORE GAMES</button>
+        </div>
+    </section>
+
+    <!-- Popular Games -->
+    <section class="section" id="popular-games">
+        <div class="section-header">
+            <h2 class="section-title">POPULAR GAMES</h2>
+            <p class="section-subtitle">Buy in-game currency for your favorite titles with instant delivery</p>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="gameSearch" placeholder="Search for games...">
+            <i class="fas fa-search"></i>
+        </div>
+        
+        <div class="popular-games" id="gamesContainer">
+            <!-- Valorant -->
+            <div class="game-card" data-game="valorant">
+                <div class="game-header">
+                    <div class="game-profile">
+                        <img src="https://play-lh.googleusercontent.com/vzHVyL8G7birnP5eodFa1Z8gYyigz5WjUrXyq-0YX6U7e7wQtn7XF1AhH6jQyU4kqk0" alt="VALORANT">
+                    </div>
+                    <div class="game-info">
+                        <h3>VALORANT</h3>
+                        <p>Riot Games</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="currency-amount">
+                        <input type="number" min="100" value="1000" class="amount-input">
+                        <span>Points</span>
+                    </div>
+                    <div class="price-info">
+                        <div class="price-item">
+                            <h4>Price per 100</h4>
+                            <div class="price-value">$0.99</div>
+                        </div>
+                        <div class="price-item">
+                            <h4>Delivery Time</h4>
+                            <div class="price-value">&lt; 5 min</div>
+                        </div>
+                    </div>
+                    <div class="total-price">
+                        <div class="total-label">Total:</div>
+                        <div class="total-value">$9.90</div>
+                    </div>
+                    <div class="game-actions">
+                        <button class="btn-action btn-details" data-game="valorant">DETAILS</button>
+                        <button class="btn-action btn-add">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PUBG -->
+            <div class="game-card" data-game="pubg">
+                <div class="game-header">
+                    <div class="game-profile">
+                        <img src="https://play-lh.googleusercontent.com/7BvZ2vS1GfE16aTQbR8aB7WXfVdPxWWL6M0dY5y9y9y9y9y9y9y9y9y9y9y9y9y9y9y9y9y9" alt="PUBG">
+                    </div>
+                    <div class="game-info">
+                        <h3>PUBG</h3>
+                        <p>KRAFTON, Inc.</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="currency-amount">
+                        <input type="number" min="100" value="1500" class="amount-input">
+                        <span>UC</span>
+                    </div>
+                    <div class="price-info">
+                        <div class="price-item">
+                            <h4>Price per 100</h4>
+                            <div class="price-value">$0.95</div>
+                        </div>
+                        <div class="price-item">
+                            <h4>Delivery Time</h4>
+                            <div class="price-value">&lt; 3 min</div>
+                        </div>
+                    </div>
+                    <div class="total-price">
+                        <div class="total-label">Total:</div>
+                        <div class="total-value">$14.25</div>
+                    </div>
+                    <div class="game-actions">
+                        <button class="btn-action btn-details" data-game="pubg">DETAILS</button>
+                        <button class="btn-action btn-add">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Legends -->
+            <div class="game-card" data-game="mobile-legends">
+                <div class="game-header">
+                    <div class="game-profile">
+                        <img src="https://play-lh.googleusercontent.com/6d6XBLdCE3uHxqOwx1Wz7kPq7s5uRzl5k6Sq8xO6mXKt4x1QKj9X3q7z1vX6m2v9l6s" alt="Mobile Legends">
+                    </div>
+                    <div class="game-info">
+                        <h3>MOBILE LEGENDS</h3>
+                        <p>Moonton</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="currency-amount">
+                        <input type="number" min="100" value="500" class="amount-input">
+                        <span>Diamonds</span>
+                    </div>
+                    <div class="price-info">
+                        <div class="price-item">
+                            <h4>Price per 100</h4>
+                            <div class="price-value">$1.20</div>
+                        </div>
+                        <div class="price-item">
+                            <h4>Delivery Time</h4>
+                            <div class="price-value">&lt; 2 min</div>
+                        </div>
+                    </div>
+                    <div class="total-price">
+                        <div class="total-label">Total:</div>
+                        <div class="total-value">$6.00</div>
+                    </div>
+                    <div class="game-actions">
+                        <button class="btn-action btn-details" data-game="mobile-legends">DETAILS</button>
+                        <button class="btn-action btn-add">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fortnite -->
+            <div class="game-card" data-game="fortnite">
+                <div class="game-header">
+                    <div class="game-profile">
+                        <img src="https://play-lh.googleusercontent.com/wq1qF0n6bLw8d5W6YdjrIuHw9cGd1kMl7t2z7t2t2t2t2t2t2t2t2t2t2t2t2t2t2t2t2t2" alt="Fortnite">
+                    </div>
+                    <div class="game-info">
+                        <h3>FORTNITE</h3>
+                        <p>Epic Games</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="currency-amount">
+                        <input type="number" min="100" value="2000" class="amount-input">
+                        <span>V-Bucks</span>
+                    </div>
+                    <div class="price-info">
+                        <div class="price-item">
+                            <h4>Price per 100</h4>
+                            <div class="price-value">$0.85</div>
+                        </div>
+                        <div class="price-item">
+                            <h4>Delivery Time</h4>
+                            <div class="price-value">&lt; 4 min</div>
+                        </div>
+                    </div>
+                    <div class="total-price">
+                        <div class="total-label">Total:</div>
+                        <div class="total-value">$17.00</div>
+                    </div>
+                    <div class="game-actions">
+                        <button class="btn-action btn-details" data-game="fortnite">DETAILS</button>
+                        <button class="btn-action btn-add">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Genshin Impact -->
+            <div class="game-card" data-game="genshin">
+                <div class="game-header">
+                    <div class="game-profile">
+                        <img src="https://play-lh.googleusercontent.com/1gZfL8Q3VlY2kGXl6XkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1k" alt="Genshin Impact">
+                    </div>
+                    <div class="game-info">
+                        <h3>GENSHIN IMPACT</h3>
+                        <p>miHoYo</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="currency-amount">
+                        <input type="number" min="100" value="1600" class="amount-input">
+                        <span>Primogems</span>
+                    </div>
+                    <div class="price-info">
+                        <div class="price-item">
+                            <h4>Price per 100</h4>
+                            <div class="price-value">$1.10</div>
+                        </div>
+                        <div class="price-item">
+                            <h4>Delivery Time</h4>
+                            <div class="price-value">&lt; 6 min</div>
+                        </div>
+                    </div>
+                    <div class="total-price">
+                        <div class="total-label">Total:</div>
+                        <div class="total-value">$17.60</div>
+                    </div>
+                    <div class="game-actions">
+                        <button class="btn-action btn-details" data-game="genshin">DETAILS</button>
+                        <button class="btn-action btn-add">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- League of Legends -->
+            <div class="game-card" data-game="lol">
+                <div class="game-header">
+                    <div class="game-profile">
+                        <img src="https://play-lh.googleusercontent.com/1gZfL8Q3VlY2kGXl6XkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1k" alt="League of Legends">
+                    </div>
+                    <div class="game-info">
+                        <h3>LEAGUE OF LEGENDS</h3>
+                        <p>Riot Games</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="currency-amount">
+                        <input type="number" min="100" value="1300" class="amount-input">
+                        <span>RP</span>
+                    </div>
+                    <div class="price-info">
+                        <div class="price-item">
+                            <h4>Price per 100</h4>
+                            <div class="price-value">$0.90</div>
+                        </div>
+                        <div class="price-item">
+                            <h4>Delivery Time</h4>
+                            <div class="price-value">&lt; 3 min</div>
+                        </div>
+                    </div>
+                    <div class="total-price">
+                        <div class="total-label">Total:</div>
+                        <div class="total-value">$11.70</div>
+                    </div>
+                    <div class="game-actions">
+                        <button class="btn-action btn-details" data-game="lol">DETAILS</button>
+                        <button class="btn-action btn-add">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Free Fire -->
+            <div class="game-card" data-game="freefire">
+                <div class="game-header">
+                    <div class="game-profile">
+                        <img src="https://play-lh.googleusercontent.com/5S7hYjF3j4x5e5Z4v7y9q9J1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1" alt="Free Fire">
+                    </div>
+                    <div class="game-info">
+                        <h3>FREE FIRE</h3>
+                        <p>Garena</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="currency-amount">
+                        <input type="number" min="100" value="800" class="amount-input">
+                        <span>Diamonds</span>
+                    </div>
+                    <div class="price-info">
+                        <div class="price-item">
+                            <h4>Price per 100</h4>
+                            <div class="price-value">$1.05</div>
+                        </div>
+                        <div class="price-item">
+                            <h4>Delivery Time</h4>
+                            <div class="price-value">&lt; 2 min</div>
+                        </div>
+                    </div>
+                    <div class="total-price">
+                        <div class="total-label">Total:</div>
+                        <div class="total-value">$8.40</div>
+                    </div>
+                    <div class="game-actions">
+                        <button class="btn-action btn-details" data-game="freefire">DETAILS</button>
+                        <button class="btn-action btn-add">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Apex Legends -->
+            <div class="game-card" data-game="apex">
+                <div class="game-header">
+                    <div class="game-profile">
+                        <img src="https://play-lh.googleusercontent.com/1gZfL8Q3VlY2kGXl6XkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1k" alt="Apex Legends">
+                    </div>
+                    <div class="game-info">
+                        <h3>APEX LEGENDS</h3>
+                        <p>Respawn Entertainment</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="currency-amount">
+                        <input type="number" min="100" value="1000" class="amount-input">
+                        <span>Coins</span>
+                    </div>
+                    <div class="price-info">
+                        <div class="price-item">
+                            <h4>Price per 100</h4>
+                            <div class="price-value">$0.98</div>
+                        </div>
+                        <div class="price-item">
+                            <h4>Delivery Time</h4>
+                            <div class="price-value">&lt; 4 min</div>
+                        </div>
+                    </div>
+                    <div class="total-price">
+                        <div class="total-label">Total:</div>
+                        <div class="total-value">$9.80</div>
+                    </div>
+                    <div class="game-actions">
+                        <button class="btn-action btn-details" data-game="apex">DETAILS</button>
+                        <button class="btn-action btn-add">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Profiles -->
+    <section class="section" id="game-profiles">
+        <div class="section-header">
+            <h2 class="section-title">GAME PROFILES</h2>
+            <p class="section-subtitle">Popular games with dedicated currency options</p>
+        </div>
+        
+        <div class="profiles-container">
+            <!-- Valorant Profile -->
+            <div class="profile-card">
+                <div class="profile-icon">
+                    <img src="https://play-lh.googleusercontent.com/vzHVyL8G7birnP5eodFa1Z8gYyigz5WjUrXyq-0YX6U7e7wQtn7XF1AhH6jQyU4kqk0" alt="VALORANT">
+                </div>
+                <h3 class="profile-name">VALORANT</h3>
+                <p class="profile-game">Tactical FPS by Riot Games</p>
+                <p>Purchase Valorant Points to unlock new agents, weapon skins, and battle passes</p>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">24M+</div>
+                        <div class="stat-label">Players</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4.7</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PUBG Profile -->
+            <div class="profile-card">
+                <div class="profile-icon">
+                    <img src="https://play-lh.googleusercontent.com/7BvZ2vS1GfE16aTQbR8aB7WXfVdPxWWL6M0dY5y9y9y9y9y9y9y9y9y9y9y9y9y9y9y9y9y9" alt="PUBG">
+                </div>
+                <h3 class="profile-name">PUBG</h3>
+                <p class="profile-game">Battle Royale by KRAFTON</p>
+                <p>Buy Unknown Cash (UC) to get premium crates, skins, and Royale Pass</p>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">1B+</div>
+                        <div class="stat-label">Downloads</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4.3</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Legends Profile -->
+            <div class="profile-card">
+                <div class="profile-icon">
+                    <img src="https://play-lh.googleusercontent.com/6d6XBLdCE3uHxqOwx1Wz7kPq7s5uRzl5k6Sq8xO6mXKt4x1QKj9X3q7z1vX6m2v9l6s" alt="Mobile Legends">
+                </div>
+                <h3 class="profile-name">MOBILE LEGENDS</h3>
+                <p class="profile-game">MOBA by Moonton</p>
+                <p>Get Diamonds to unlock heroes, skins, and exclusive in-game items</p>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">500M+</div>
+                        <div class="stat-label">Players</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4.5</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Free Fire Profile -->
+            <div class="profile-card">
+                <div class="profile-icon">
+                    <img src="https://play-lh.googleusercontent.com/5S7hYjF3j4x5e5Z4v7y9q9J1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1" alt="Free Fire">
+                </div>
+                <h3 class="profile-name">FREE FIRE</h3>
+                <p class="profile-game">Battle Royale by Garena</p>
+                <p>Purchase Diamonds for characters, weapons, and exclusive bundles</p>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">750M+</div>
+                        <div class="stat-label">Players</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4.2</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Page -->
+    <section class="cart-page" id="cart-page">
+        <div class="section-header">
+            <h2 class="section-title">YOUR SHOPPING CART</h2>
+            <p class="section-subtitle">Review and manage your selected items</p>
+        </div>
+        
+        <div class="cart-container">
+            <div class="cart-header">
+                <div class="cart-title">Items in Cart</div>
+                <div class="cart-count-badge">
+                    <span class="cart-count-large">0</span> items
+                </div>
+            </div>
+            
+            <div class="cart-items" id="cartItemsLarge">
+                <!-- Cart items will be added here dynamically -->
+                <div class="empty-cart-message">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some items to your cart to see them here</p>
+                    <a href="#popular-games" class="btn">Browse Games</a>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <h3 class="summary-title">Order Summary</h3>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Subtotal</div>
+                    <div class="summary-value" id="subtotal">$0.00</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Service Fee</div>
+                    <div class="summary-value" id="serviceFee">$0.99</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Discount</div>
+                    <div class="summary-value" id="discount">-$0.00</div>
+                </div>
+                
+                <div class="grand-total">
+                    <div class="grand-total-label">Total</div>
+                    <div class="grand-total-value" id="grandTotal">$0.99</div>
+                </div>
+                
+                <div class="checkout-actions">
+                    <button class="btn-continue">CONTINUE SHOPPING</button>
+                    <button class="btn-purchase">PROCEED TO PAYMENT</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>KH PLORE</h3>
+                <p>Your trusted source for premium game currency with instant delivery and competitive prices.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#hero"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#popular-games"><i class="fas fa-chevron-right"></i> Games</a></li>
+                    <li><a href="#game-profiles"><i class="fas fa-chevron-right"></i> Currency</a></li>
+                    <li><a href="#footer"><i class="fas fa-chevron-right"></i> Support</a></li>
+                    <li><a href="#cart-page"><i class="fas fa-chevron-right"></i> Cart</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Games</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> VALORANT</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> PUBG</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mobile Legends</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Free Fire</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Fortnite</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <p><i class="fas fa-envelope"></i> support@khplore.com</p>
+                <p><i class="fas fa-phone"></i> +1 (123) 456-7890</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Gaming Street, Virtual City</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 KH PLORE. All rights reserved. | Designed with ❤️ for Gamers</p>
+        </div>
+    </footer>
+
+    <!-- Game Details Modal -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon"></div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-subtitle" id="modalSubtitle"></p>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description" id="modalDescription"></p>
+                
+                <ul class="feature-list" id="modalFeatures"></ul>
+                
+                <div class="stats-grid" id="modalStats"></div>
+                
+                <!-- Purchase Form -->
+                <div class="purchase-form">
+                    <h3>Purchase Currency</h3>
+                    <div class="form-group">
+                        <label for="purchase-amount">Amount:</label>
+                        <input type="number" id="purchase-amount" min="100" value="1000" class="form-input">
+                        <span id="currency-unit" style="margin-left: 10px; color: var(--text-secondary);"></span>
+                    </div>
+                    
+                    <div class="price-info">
+                        <div class="price-item">
+                            <h4>Price per 100</h4>
+                            <div class="price-value" id="modal-price-per-unit">$0.99</div>
+                        </div>
+                        <div class="price-item">
+                            <h4>Delivery Time</h4>
+                            <div class="price-value">&lt; 5 min</div>
+                        </div>
+                    </div>
+                    
+                    <div class="total-price">
+                        <div class="total-label">Total:</div>
+                        <div class="total-value" id="modal-total-price">$9.90</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn" id="modalBuyBtn">BUY NOW</button>
+                <button class="btn btn-details" id="modalAddToCart">ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Cart Item Modal -->
+    <div class="modal" id="editCartItemModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeEditModal">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon" id="editModalIcon"></div>
+                <h2 class="modal-title" id="editModalTitle"></h2>
+                <p class="modal-subtitle" id="editModalSubtitle"></p>
+            </div>
+            <div class="modal-body">
+                <div class="edit-form">
+                    <h3>Edit Item</h3>
+                    <div class="form-group">
+                        <label for="edit-amount">Amount:</label>
+                        <input type="number" id="edit-amount" min="100" class="form-input">
+                        <span id="edit-currency-unit" style="margin-left: 10px; color: var(--text-secondary);"></span>
+                    </div>
+                    
+                    <div class="price-info">
+                        <div class="price-item">
+                            <h4>Price per 100</h4>
+                            <div class="price-value" id="edit-price-per-unit">$0.99</div>
+                        </div>
+                    </div>
+                    
+                    <div class="total-price">
+                        <div class="total-label">Total:</div>
+                        <div class="total-value" id="edit-total-price">$9.90</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-remove" id="removeItemBtn">REMOVE</button>
+                <button class="btn" id="updateItemBtn">UPDATE</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show loading animation
+            const loading = document.getElementById('loading');
+            
+            // Hide loading after 2 seconds
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                
+                // Hero content animation
+                setTimeout(() => {
+                    document.querySelector('.hero-content').style.opacity = 1;
+                    document.querySelector('.hero-content').style.transform = 'translateY(0)';
+                }, 300);
+            }, 2000);
+            
+            // Cart functionality
+            let cart = [];
+            const cartIcon = document.getElementById('cartIcon');
+            const cartDropdown = document.getElementById('cartDropdown');
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.querySelector('.cart-count');
+            const dropdownTotal = document.getElementById('dropdownTotal');
+            const toast = document.getElementById('toast');
+            const cartItemsLarge = document.getElementById('cartItemsLarge');
+            const cartCountLarge = document.querySelector('.cart-count-large');
+            const subtotal = document.getElementById('subtotal');
+            const grandTotal = document.getElementById('grandTotal');
+            
+            // Game data for modals
+            const gameData = {
+                "valorant": {
+                    title: "VALORANT",
+                    subtitle: "Tactical FPS by Riot Games",
+                    icon: "https://play-lh.googleusercontent.com/vzHVyL8G7birnP5eodFa1Z8gYyigz5WjUrXyq-0YX6U7e7wQtn7XF1AhH6jQyU4kqk0",
+                    description: "VALORANT is a free-to-play first-person tactical hero shooter developed and published by Riot Games. Players play as one of a set of Agents, characters designed based on several countries and cultures around the world.",
+                    features: [
+                        "Unlock new Agents and abilities",
+                        "Purchase weapon skins and cosmetics",
+                        "Get battle passes with exclusive rewards",
+                        "Instant delivery of Valorant Points"
+                    ],
+                    stats: [
+                        { value: "24M+", label: "Active Players" },
+                        { value: "4.7", label: "Rating" },
+                        { value: "18", label: "Agents" },
+                        { value: "5", label: "Maps" }
+                    ],
+                    currency: "Points",
+                    pricePerUnit: 0.99
+                },
+                "pubg": {
+                    title: "PUBG",
+                    subtitle: "Battle Royale by KRAFTON",
+                    icon: "https://play-lh.googleusercontent.com/7BvZ2vS1GfE16aTQbR8aB7WXfVdPxWWL6M0dY5y9y9y9y9y9y9y9y9y9y9y9y9y9y9y9y9y9",
+                    description: "PUBG is a player versus player shooter game in which up to one hundred players fight in a battle royale, a type of large-scale last man standing deathmatch.",
+                    features: [
+                        "Purchase Unknown Cash (UC)",
+                        "Get premium crates and skins",
+                        "Unlock Royale Pass with exclusive rewards",
+                        "Fast and secure transactions"
+                    ],
+                    stats: [
+                        { value: "1B+", label: "Downloads" },
+                        { value: "4.3", label: "Rating" },
+                        { value: "8", label: "Maps" },
+                        { value: "50+", label: "Weapons" }
+                    ],
+                    currency: "UC",
+                    pricePerUnit: 0.95
+                },
+                "mobile-legends": {
+                    title: "MOBILE LEGENDS",
+                    subtitle: "MOBA by Moonton",
+                    icon: "https://play-lh.googleusercontent.com/6d6XBLdCE3uHxqOwx1Wz7kPq7s5uRzl5k6Sq8xO6mXKt4x1QKj9X3q7z1vX6m2v9l6s",
+                    description: "Mobile Legends: Bang Bang is a mobile multiplayer online battle arena (MOBA) game. Players fight against each other in real-time matches that last for about 10 minutes.",
+                    features: [
+                        "Purchase Diamonds for heroes and skins",
+                        "Get exclusive in-game items",
+                        "Special offers for new players",
+                        "Instant delivery within 2 minutes"
+                    ],
+                    stats: [
+                        { value: "500M+", label: "Players" },
+                        { value: "4.5", label: "Rating" },
+                        { value: "100+", label: "Heroes" },
+                        { value: "10", label: "Game Modes" }
+                    ],
+                    currency: "Diamonds",
+                    pricePerUnit: 1.20
+                },
+                "fortnite": {
+                    title: "FORTNITE",
+                    subtitle: "Battle Royale by Epic Games",
+                    icon: "https://play-lh.googleusercontent.com/wq1qF0n6bLw8d5W6YdjrIuHw9cGd1kMl7t2z7t2t2t2t2t2t2t2t2t2t2t2t2t2t2t2t2t2",
+                    description: "Fortnite is a survival game where 100 players fight against each other in player versus player combat to be the last one standing.",
+                    features: [
+                        "Purchase V-Bucks instantly",
+                        "Get exclusive skins and emotes",
+                        "Unlock Battle Pass rewards",
+                        "Fast delivery in under 5 minutes"
+                    ],
+                    stats: [
+                        { value: "350M+", label: "Players" },
+                        { value: "4.6", label: "Rating" },
+                        { value: "15", label: "Seasons" },
+                        { value: "1000+", label: "Skins" }
+                    ],
+                    currency: "V-Bucks",
+                    pricePerUnit: 0.85
+                },
+                "genshin": {
+                    title: "GENSHIN IMPACT",
+                    subtitle: "Open-world RPG by miHoYo",
+                    icon: "https://play-lh.googleusercontent.com/1gZfL8Q3VlY2kGXl6XkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1k",
+                    description: "Genshin Impact is an open-world action RPG that takes place in the fantasy world of Teyvat, which is home to seven distinct nations, each tied to an element and ruled by a god.",
+                    features: [
+                        "Purchase Primogems and Genesis Crystals",
+                        "Get exclusive characters and weapons",
+                        "Special bundles and offers",
+                        "Instant delivery with secure transactions"
+                    ],
+                    stats: [
+                        { value: "60M+", label: "Monthly Players" },
+                        { value: "4.8", label: "Rating" },
+                        { value: "40+", label: "Characters" },
+                        { value: "7", label: "Regions" }
+                    ],
+                    currency: "Primogems",
+                    pricePerUnit: 1.10
+                },
+                "lol": {
+                    title: "LEAGUE OF LEGENDS",
+                    subtitle: "MOBA by Riot Games",
+                    icon: "https://play-lh.googleusercontent.com/1gZfL8Q3VlY2kGXl6XkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1k",
+                    description: "League of Legends is a team-based strategy game where two teams of five powerful champions face off to destroy the other's base.",
+                    features: [
+                        "Purchase Riot Points (RP)",
+                        "Get champions, skins and emotes",
+                        "Special event passes and bundles",
+                        "Instant delivery to your account"
+                    ],
+                    stats: [
+                        { value: "180M+", label: "Players" },
+                        { value: "4.4", label: "Rating" },
+                        { value: "150+", label: "Champions" },
+                        { value: "10", label: "Years Active" }
+                    ],
+                    currency: "RP",
+                    pricePerUnit: 0.90
+                },
+                "freefire": {
+                    title: "FREE FIRE",
+                    subtitle: "Battle Royale by Garena",
+                    icon: "https://play-lh.googleusercontent.com/5S7hYjF3j4x5e5Z4v7y9q9J1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1",
+                    description: "Garena Free Fire is a battle royale game, set on a remote island where players fight to be the last person standing.",
+                    features: [
+                        "Purchase Diamonds instantly",
+                        "Get exclusive characters and weapons",
+                        "Special bundles and offers",
+                        "Fast delivery in under 2 minutes"
+                    ],
+                    stats: [
+                        { value: "750M+", label: "Players" },
+                        { value: "4.2", label: "Rating" },
+                        { value: "50+", label: "Characters" },
+                        { value: "8", label: "Maps" }
+                    ],
+                    currency: "Diamonds",
+                    pricePerUnit: 1.05
+                },
+                "apex": {
+                    title: "APEX LEGENDS",
+                    subtitle: "Battle Royale by Respawn",
+                    icon: "https://play-lh.googleusercontent.com/1gZfL8Q3VlY2kGXl6XkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1kZQxXkXx1k",
+                    description: "Apex Legends is a free-to-play battle royale game featuring squads of players using pre-made characters with distinctive abilities.",
+                    features: [
+                        "Purchase Apex Coins instantly",
+                        "Get exclusive legends and skins",
+                        "Special event passes and bundles",
+                        "Fast delivery in under 4 minutes"
+                    ],
+                    stats: [
+                        { value: "100M+", label: "Players" },
+                        { value: "4.7", label: "Rating" },
+                        { value: "20+", label: "Legends" },
+                        { value: "5", label: "Maps" }
+                    ],
+                    currency: "Coins",
+                    pricePerUnit: 0.98
+                }
+            };
+            
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+            });
+            
+            // Parallax Effect
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.pageYOffset;
+                const parallaxBg = document.getElementById('parallaxBg');
+                if(parallaxBg) {
+                    parallaxBg.style.transform = `translate3d(0, ${scrollPosition * 0.5}px, 0)`;
+                }
+            });
+            
+            // Animations
+            const animatedElements = document.querySelectorAll('.game-card, .profile-card');
+            
+            function animateOnScroll() {
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (elementPosition < screenPosition) {
+                        if (element.classList.contains('game-card')) {
+                            element.classList.add('animate-in');
+                        } else {
+                            element.classList.add('animate-scale');
+                        }
+                    }
+                });
+            }
+            
+            // Initial animations
+            animateOnScroll();
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Currency amount interaction
+            const currencyInputs = document.querySelectorAll('.currency-amount input');
+            
+            currencyInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const card = this.closest('.game-card');
+                    const totalValue = card.querySelector('.total-value');
+                    const basePrice = parseFloat(card.querySelector('.price-value').textContent.replace('$', ''));
+                    const amount = parseInt(this.value) || 0;
+                    
+                    if (amount > 0) {
+                        const total = (amount * basePrice / 100).toFixed(2);
+                        totalValue.textContent = `$${total}`;
+                        
+                        // Add animation effect
+                        totalValue.animate([
+                            { transform: 'scale(1.2)' },
+                            { transform: 'scale(1)' }
+                        ], {
+                            duration: 500,
+                            easing: 'ease-out'
+                        });
+                    }
+                });
+            });
+            
+            // Cart functions
+            function addToCart(gameId) {
+                const game = gameData[gameId];
+                if (!game) return;
+                
+                // Generate unique ID for cart item
+                const itemId = Date.now();
+                
+                // Get amount from input
+                const card = document.querySelector(`.game-card[data-game="${gameId}"]`);
+                const amount = parseInt(card.querySelector('.amount-input').value) || 1000;
+                const totalPrice = (amount * game.pricePerUnit / 100).toFixed(2);
+                
+                // Add new item
+                cart.push({
+                    itemId: itemId,
+                    id: gameId,
+                    name: game.title,
+                    icon: game.icon,
+                    pricePerUnit: game.pricePerUnit,
+                    currency: game.currency,
+                    amount: amount,
+                    totalPrice: totalPrice
+                });
+                
+                // Update cart UI
+                updateCartUI();
+                
+                // Show toast
+                showToast(`${game.title} added to cart!`);
+                
+                // Add animation to cart icon
+                cartIcon.classList.add('cart-icon-animation');
+                setTimeout(() => {
+                    cartIcon.classList.remove('cart-icon-animation');
+                }, 500);
+            }
+            
+            function updateCartUI() {
+                // Update cart count
+                cartCount.textContent = cart.length;
+                cartCountLarge.textContent = cart.length;
+                
+                // Update dropdown cart
+                updateDropdownCart();
+                
+                // Update cart page
+                updateCartPage();
+                
+                // Update dropdown total
+                updateCartTotals();
+            }
+            
+            function updateDropdownCart() {
+                // Clear current items
+                cartItems.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItems.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+                    return;
+                }
+                
+                cart.forEach((item) => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.dataset.itemId = item.itemId;
+                    cartItem.innerHTML = `
+                        <div class="cart-item-image">
+                            <img src="${item.icon}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-info">
+                                <div>${item.amount} ${item.currency}</div>
+                                <div class="cart-item-price">$${item.totalPrice}</div>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+            }
+            
+            function updateCartPage() {
+                // Clear current items
+                cartItemsLarge.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItemsLarge.innerHTML = `
+                        <div class="empty-cart-message">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3>Your cart is empty</h3>
+                            <p>Add some items to your cart to see them here</p>
+                            <a href="#popular-games" class="btn">Browse Games</a>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                cart.forEach((item) => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item-large';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-image-large">
+                            <img src="${item.icon}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-content">
+                            <div class="cart-item-name-large">${item.name}</div>
+                            <div class="cart-item-info-large">
+                                <div class="cart-item-detail">
+                                    <div class="detail-label">Currency</div>
+                                    <div class="detail-value">${item.currency}</div>
+                                </div>
+                                <div class="cart-item-detail">
+                                    <div class="detail-label">Amount</div>
+                                    <div class="detail-value">${item.amount}</div>
+                                </div>
+                                <div class="cart-item-detail">
+                                    <div class="detail-label">Price</div>
+                                    <div class="detail-value">$${item.pricePerUnit.toFixed(2)} / 100</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cart-item-total">$${item.totalPrice}</div>
+                        <button class="btn-edit" data-item-id="${item.itemId}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-remove" data-item-id="${item.itemId}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    cartItemsLarge.appendChild(cartItem);
+                });
+                
+                // Update totals
+                updateCartTotals();
+            }
+            
+            function updateCartTotals() {
+                let subtotalAmount = 0;
+                
+                cart.forEach(item => {
+                    subtotalAmount += parseFloat(item.totalPrice);
+                });
+                
+                subtotal.textContent = `$${subtotalAmount.toFixed(2)}`;
+                const total = subtotalAmount + 0.99; // Add service fee
+                grandTotal.textContent = `$${total.toFixed(2)}`;
+                
+                // Update dropdown total
+                dropdownTotal.textContent = `$${subtotalAmount.toFixed(2)}`;
+            }
+            
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            }
+            
+            // Add to cart buttons
+            const addButtons = document.querySelectorAll('.btn-add');
+            
+            addButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.game-card');
+                    const gameId = card.dataset.game;
+                    addToCart(gameId);
+                    
+                    // Button animation
+                    this.animate([
+                        { transform: 'scale(0.9)' },
+                        { transform: 'scale(1)', backgroundColor: '#4CAF50' }
+                    ], {
+                        duration: 500,
+                        easing: 'ease-out'
+                    });
+                    
+                    // Confirmation message
+                    const originalText = this.textContent;
+                    this.textContent = '✓ Added';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.animate([
+                            { backgroundColor: '#ff4655' }
+                        ], {
+                            duration: 300
+                        });
+                    }, 1500);
+                });
+            });
+            
+            // Game search functionality
+            const gameSearch = document.getElementById('gameSearch');
+            const gameCards = document.querySelectorAll('.game-card');
+            
+            gameSearch.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                gameCards.forEach(card => {
+                    const gameName = card.querySelector('h3').textContent.toLowerCase();
+                    if (gameName.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Cart dropdown toggle
+            cartIcon.addEventListener('click', function(e) {
+                e.stopPropagation();
+                cartDropdown.classList.toggle('active');
+            });
+            
+            // Close cart dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!cartDropdown.contains(e.target) && e.target !== cartIcon) {
+                    cartDropdown.classList.remove('active');
+                }
+            });
+            
+            // Modal functionality
+            const modal = document.getElementById('gameModal');
+            const closeModal = document.getElementById('closeModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSubtitle = document.getElementById('modalSubtitle');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalFeatures = document.getElementById('modalFeatures');
+            const modalStats = document.getElementById('modalStats');
+            const currencyUnit = document.getElementById('currency-unit');
+            const modalPricePerUnit = document.getElementById('modal-price-per-unit');
+            const modalTotalPrice = document.getElementById('modal-total-price');
+            const purchaseAmount = document.getElementById('purchase-amount');
+            const modalBuyBtn = document.getElementById('modalBuyBtn');
+            const modalAddToCart = document.getElementById('modalAddToCart');
+            
+            document.querySelectorAll('.btn-details').forEach(button => {
+                button.addEventListener('click', function() {
+                    const gameId = this.dataset.game;
+                    const game = gameData[gameId];
+                    
+                    if (game) {
+                        modalTitle.textContent = game.title;
+                        modalSubtitle.textContent = game.subtitle;
+                        modalIcon.innerHTML = `<img src="${game.icon}" alt="${game.title}">`;
+                        modalDescription.textContent = game.description;
+                        currencyUnit.textContent = game.currency;
+                        modalPricePerUnit.textContent = `$${game.pricePerUnit.toFixed(2)}`;
+                        
+                        // Clear previous features
+                        modalFeatures.innerHTML = '';
+                        game.features.forEach(feature => {
+                            const li = document.createElement('li');
+                            li.innerHTML = `<i class="fas fa-check-circle"></i> ${feature}`;
+                            modalFeatures.appendChild(li);
+                        });
+                        
+                        // Clear previous stats
+                        modalStats.innerHTML = '';
+                        game.stats.forEach(stat => {
+                            const div = document.createElement('div');
+                            div.className = 'stat-card';
+                            div.innerHTML = `
+                                <div class="stat-card-value">${stat.value}</div>
+                                <div class="stat-card-label">${stat.label}</div>
+                            `;
+                            modalStats.appendChild(div);
+                        });
+                        
+                        // Set initial amount and calculate total
+                        purchaseAmount.value = 1000;
+                        updateModalTotalPrice(game.pricePerUnit);
+                        
+                        // Set up event listener for amount change
+                        purchaseAmount.oninput = function() {
+                            updateModalTotalPrice(game.pricePerUnit);
+                        };
+                        
+                        // Buy button
+                        modalBuyBtn.onclick = function() {
+                            showToast(`Purchased ${purchaseAmount.value} ${game.currency} for ${game.title}`);
+                            modal.style.display = 'none';
+                        };
+                        
+                        // Add to cart button in modal
+                        modalAddToCart.onclick = function() {
+                            addToCart(gameId);
+                            modal.style.display = 'none';
+                        };
+                        
+                        modal.style.display = 'flex';
+                    }
+                });
+            });
+            
+            function updateModalTotalPrice(pricePerUnit) {
+                const amount = parseInt(purchaseAmount.value) || 0;
+                const total = (amount * pricePerUnit / 100).toFixed(2);
+                modalTotalPrice.textContent = `$${total}`;
+            }
+            
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Navbar scrolling
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    document.querySelectorAll('nav a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Explore button
+            document.getElementById('exploreBtn').addEventListener('click', function() {
+                const target = document.getElementById('popular-games');
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+            
+            // Continue shopping button
+            document.querySelector('.btn-continue').addEventListener('click', function() {
+                window.scrollTo({
+                    top: document.getElementById('popular-games').offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Purchase button
+            document.querySelector('.btn-purchase').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    showToast("Your cart is empty!");
+                    return;
+                }
+                
+                // Show success animation
+                const successMessage = document.createElement('div');
+                successMessage.innerHTML = `
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-check-circle" style="font-size: 4rem; color: #4CAF50; margin-bottom: 1rem;"></i>
+                        <h2>Purchase Successful!</h2>
+                        <p>Your order is being processed. You will receive your currency shortly.</p>
+                        <button class="btn" style="margin-top: 1.5rem;">Continue Shopping</button>
+                    </div>
+                `;
+                
+                // Replace cart content
+                cartItemsLarge.innerHTML = '';
+                cartItemsLarge.appendChild(successMessage);
+                
+                // Clear cart
+                cart = [];
+                updateCartUI();
+            });
+            
+            // Edit Cart Item Modal
+            const editModal = document.getElementById('editCartItemModal');
+            const closeEditModal = document.getElementById('closeEditModal');
+            const editModalTitle = document.getElementById('editModalTitle');
+            const editModalSubtitle = document.getElementById('editModalSubtitle');
+            const editModalIcon = document.getElementById('editModalIcon');
+            const editCurrencyUnit = document.getElementById('edit-currency-unit');
+            const editPricePerUnit = document.getElementById('edit-price-per-unit');
+            const editAmount = document.getElementById('edit-amount');
+            const editTotalPrice = document.getElementById('edit-total-price');
+            const updateItemBtn = document.getElementById('updateItemBtn');
+            const removeItemBtn = document.getElementById('removeItemBtn');
+            
+            let currentEditItem = null;
+            
+            // Function to open edit modal
+            function openEditModal(itemId) {
+                currentEditItem = cart.find(item => item.itemId == itemId);
+                if (!currentEditItem) return;
+                
+                const game = gameData[currentEditItem.id];
+                
+                editModalTitle.textContent = currentEditItem.name;
+                editModalSubtitle.textContent = `Edit ${game.currency} amount`;
+                editModalIcon.innerHTML = `<img src="${currentEditItem.icon}" alt="${currentEditItem.name}">`;
+                editCurrencyUnit.textContent = game.currency;
+                editPricePerUnit.textContent = `$${currentEditItem.pricePerUnit.toFixed(2)}`;
+                editAmount.value = currentEditItem.amount;
+                editTotalPrice.textContent = `$${currentEditItem.totalPrice}`;
+                
+                // Set up event listener for amount change
+                editAmount.oninput = function() {
+                    const amount = parseInt(editAmount.value) || 0;
+                    const total = (amount * currentEditItem.pricePerUnit / 100).toFixed(2);
+                    editTotalPrice.textContent = `$${total}`;
+                };
+                
+                editModal.style.display = 'flex';
+            }
+            
+            // Update item in cart
+            updateItemBtn.addEventListener('click', function() {
+                if (!currentEditItem) return;
+                
+                const amount = parseInt(editAmount.value) || 0;
+                if (amount < 100) {
+                    showToast("Minimum amount is 100");
+                    return;
+                }
+                
+                const totalPrice = (amount * currentEditItem.pricePerUnit / 100).toFixed(2);
+                
+                // Update the item in cart
+                const index = cart.findIndex(item => item.itemId == currentEditItem.itemId);
+                if (index !== -1) {
+                    cart[index].amount = amount;
+                    cart[index].totalPrice = totalPrice;
+                    
+                    // Update UI
+                    updateCartUI();
+                    showToast("Item updated successfully");
+                    editModal.style.display = 'none';
+                }
+            });
+            
+            // Remove item from cart
+            removeItemBtn.addEventListener('click', function() {
+                if (!currentEditItem) return;
+                
+                const index = cart.findIndex(item => item.itemId == currentEditItem.itemId);
+                if (index !== -1) {
+                    cart.splice(index, 1);
+                    
+                    // Update UI
+                    updateCartUI();
+                    showToast("Item removed from cart");
+                    editModal.style.display = 'none';
+                }
+            });
+
+            function removeCartItem(itemId) {
+                const index = cart.findIndex(item => item.itemId == itemId);
+                if (index !== -1) {
+                    cart.splice(index, 1);
+                    updateCartUI();
+                    showToast("Item removed from cart");
+                }
+            }
+            
+            closeEditModal.addEventListener('click', function() {
+                editModal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', function(event) {
+                if (event.target === editModal) {
+                    editModal.style.display = 'none';
+                }
+            });
+            
+            // Event delegation for cart item clicks (dropdown)
+            cartItems.addEventListener('click', function(e) {
+                const cartItem = e.target.closest('.cart-item');
+                if (cartItem) {
+                    const itemId = cartItem.dataset.itemId;
+                    openEditModal(itemId);
+                }
+            });
+            
+            // Event delegation for edit buttons (cart page)
+            cartItemsLarge.addEventListener('click', function(e) {
+                const editButton = e.target.closest('.btn-edit');
+                if (editButton) {
+                    const itemId = editButton.dataset.itemId;
+                    openEditModal(itemId);
+                }
+                const removeButton = e.target.closest('.btn-remove');
+                if (removeButton) {
+                    const itemId = removeButton.dataset.itemId;
+                    removeCartItem(itemId);
+                }
+            });
+            
+            // Initialize cart
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
